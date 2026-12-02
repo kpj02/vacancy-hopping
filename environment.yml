@@ -1,0 +1,25 @@
+# Environment for the vacancy-hop calculations (MACE + PLUMED). Create it
+# with ./setup.sh, which puts it in ./env inside the repository.
+#
+# The file works on x86_64 and on ARM (aarch64, e.g. the GH200 GPU nodes of
+# Arrhenius), but an environment only runs on the architecture it was
+# created on.
+name: vacancy-metad
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.13              # py-plumed has builds up to 3.13
+  - numpy>=2.0
+  - ase>=3.29                # thermalize_momenta, Langevin(fixcm=...)
+  - matplotlib-base          # matplotlib without the GUI toolkits
+  - plumed=*=nompi*          # the PLUMED library (serial build, no MPI)
+  - py-plumed                # Python bindings used by ase.calculators.plumed
+  # MACE runs on PyTorch. pytorch-gpu is the CUDA build (it also runs on a
+  # CPU); 2.15 is newer than the mace-torch release below.
+  - pytorch-gpu>=2.10,<2.15
+  - cuda-version=12.9        # needs an NVIDIA driver for CUDA 12.9 or newer
+  - arm-variant=*=sbsa       # ARM servers (GH200), not Jetson; no-op on x86
+  - pip
+  - pip:
+      - mace-torch==0.3.17   # not on conda-forge; pulls e3nn and matscipy

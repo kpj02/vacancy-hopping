@@ -1,0 +1,7 @@
+# Created by setup.sh
+env/
+models/
+
+__pycache__/
+# Slurm job output
+*.out
