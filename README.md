@@ -13,13 +13,16 @@ sites and 63 atoms. The collective variable λ goes from 0 (before the hop) to
 source env.sh       # in every new shell
 ```
 
+Clone the repository into project storage, not the home directory: the
+environment and the model (several GB) are created inside it.
+
 `setup.sh` needs internet access. Run it on the same kind of node as the
 jobs: the GPU nodes on Arrhenius are ARM (aarch64), and an environment
 created on an x86 node will not run there.
 
-Fill in the TODOs first:
-- `env.sh`: the name of the conda (Miniforge) module.
-- `jobs/*.sh`: the project account, partition and GPU request.
+The job scripts use `your-project` as a stand-in Slurm account. Replace it,
+or override it without editing: `export SBATCH_ACCOUNT=<account>` once in
+your shell profile, or `sbatch --account=<account> jobs/prepare.sh`.
 
 ## Running
 

@@ -16,8 +16,9 @@ dependencies:
   - plumed=*=nompi*          # the PLUMED library (serial build, no MPI)
   - py-plumed                # Python bindings used by ase.calculators.plumed
   # MACE runs on PyTorch. pytorch-gpu is the CUDA build (it also runs on a
-  # CPU); 2.15 is newer than the mace-torch release below.
-  - pytorch-gpu>=2.10,<2.15
+  # CPU). From 2.13 on, PyTorch compiles some operations with Triton at run
+  # time, which fails here for lack of the CUDA headers.
+  - pytorch-gpu>=2.10,<2.13
   - cuda-version=12.9        # needs an NVIDIA driver for CUDA 12.9 or newer
   - arm-variant=*=sbsa       # ARM servers (GH200), not Jetson; no-op on x86
   - pip

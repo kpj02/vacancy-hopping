@@ -1,6 +1,7 @@
 # Created by setup.sh
 env/
 models/
+.cache/
 
 __pycache__/
 # Slurm job output
